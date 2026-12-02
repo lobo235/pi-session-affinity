@@ -13,7 +13,8 @@ const GATEWAY_CONFIG = { headers: { "example-gateway": { "x-session-id": "{sessi
 /** Loads the extension against `configFile` and returns a function that sends one request's headers through it. */
 function load(configFile: string, stderr: string[] = []) {
   const { pi, emit } = fakePi();
-  sessionAffinity(pi as any, { configPath: () => configFile, writeStderr: (text) => void stderr.push(text) });
+  // A verified pi, so the counts below never include the unverified-pi notice whichever pi is vendored.
+  sessionAffinity(pi as any, { configPath: () => configFile, writeStderr: (text) => void stderr.push(text), version: "1.5.0" });
   const send = async (ctx: unknown, headers: Record<string, string | null> = {}) => {
     await emit("before_provider_headers", { headers }, ctx);
     return headers;
@@ -189,7 +190,7 @@ test("a configured provider that lists virtual models is called out when the ses
 
 test("an unverified pi is announced once at session start, and the headers still go out", async (t) => {
   const { pi, emit } = fakePi();
-  sessionAffinity(pi as any, { configPath: () => writeConfig(tempDir(t), GATEWAY_CONFIG), writeStderr: () => {}, version: "1.6.0" });
+  sessionAffinity(pi as any, { configPath: () => writeConfig(tempDir(t), GATEWAY_CONFIG), writeStderr: () => {}, version: "9.0.0" });
   const { ctx, notices } = fakeCtx({ provider: "example-gateway" });
   await emit("session_start", {}, ctx);
   await emit("session_start", {}, ctx);

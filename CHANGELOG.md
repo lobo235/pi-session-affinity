@@ -8,6 +8,20 @@ The boundary request is experimental and may change in a minor version.
 
 ## [Unreleased]
 
+## [v1.1.2] - 2026-12-01
+
+### Changed
+
+- pi 1.6 and 1.7 are verified release lines, so a session on them runs without the unverified notice. No behaviour
+  moved: on pi 1.7.0 the full suite (166 tests), the load smoke and the wire smoke pass. The vendored
+  `@earendil-works/pi-coding-agent` moves 1.5.2 → 1.7.0.
+
+### Fixed
+
+- The session-start tests counted every notice, including the unverified-pi one, so they failed on any pi outside the
+  verified lines (the nightly runs on 1.6.0, 1.6.1 and 1.7.0: #21, #22, #23) though nothing was wrong. They now
+  load the extension as a verified pi, and the version tests use a version that will never be listed.
+
 ## [v1.1.1] - 2026-11-09
 
 ### Security

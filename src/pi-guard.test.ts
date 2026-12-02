@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { api, createWarner, piVersion, VERIFIED_PI_LINES, versionNotice } from "./pi-guard.ts";
 
 test("versionNotice: a verified release line runs silently, including its patch releases", () => {
-  for (const version of ["1.2.0", "1.3.0", "1.5.0", "1.5.3"]) {
+  for (const version of ["1.2.0", "1.3.0", "1.5.0", "1.5.3", "1.6.1", "1.7.0"]) {
     assert.equal(versionNotice(version), null, version);
   }
 });
 
 test("versionNotice: any other release line warns once, naming the pi and the verified lines", () => {
-  const notice = versionNotice("1.6.0");
+  const notice = versionNotice("9.0.0");
   assert.ok(notice, "an unverified line must warn");
-  assert.match(notice, /pi 1\.6\.0/);
+  assert.match(notice, /pi 9\.0\.0/);
   for (const line of VERIFIED_PI_LINES) assert.ok(notice.includes(line), `names ${line}`);
 });
 
