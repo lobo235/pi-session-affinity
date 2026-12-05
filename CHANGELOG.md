@@ -8,6 +8,14 @@ The boundary request is experimental and may change in a minor version.
 
 ## [Unreleased]
 
+## [v1.1.3] - 2026-12-05
+
+### Changed
+
+- pi 1.8 is a verified release line, so a session on it runs without the unverified notice. No behaviour moved: on
+  pi 1.8.0 the full suite (142 tests), the load smoke and the wire smoke (6 model requests) pass. The vendored
+  `@earendil-works/pi-coding-agent` moves 1.7.0 → 1.8.0.
+
 ## [v1.1.2] - 2026-12-01
 
 ### Changed
