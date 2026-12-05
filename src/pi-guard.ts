@@ -13,7 +13,7 @@
 import * as piPackage from "@earendil-works/pi-coding-agent";
 
 /** `major.minor` lines this package has been verified against. A patch release on one of them runs silently. */
-export const VERIFIED_PI_LINES: readonly string[] = ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7"];
+export const VERIFIED_PI_LINES: readonly string[] = ["1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"];
 
 const PACKAGE = "pi-session-affinity";
 
