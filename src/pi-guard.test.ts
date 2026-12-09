@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { api, createWarner, piVersion, VERIFIED_PI_LINES, versionNotice } from "./pi-guard.ts";
 
 test("versionNotice: a verified release line runs silently, including its patch releases", () => {
-  for (const version of ["1.2.0", "1.3.0", "1.5.0", "1.5.3", "1.6.1", "1.7.0", "1.8.0"]) {
+  for (const version of ["1.2.0", "1.3.0", "1.5.0", "1.5.3", "1.6.1", "1.7.0", "1.8.0", "1.9.0"]) {
     assert.equal(versionNotice(version), null, version);
   }
 });

@@ -8,6 +8,16 @@ The boundary request is experimental and may change in a minor version.
 
 ## [Unreleased]
 
+## [v1.1.4] - 2026-12-09
+
+### Changed
+
+- pi 1.9 is a verified release line, so a session on it runs without the unverified notice. No behaviour moved: on
+  pi 1.9.0 the full suite (166 tests), the load smoke and the wire smoke (6 model requests) pass. pi 1.9.0's changes
+  (codemode `api()`, model labels and rank, `outputSchema` in `pi.getAllTools()`, the `ProviderModelConfig` types)
+  touch nothing this package uses: the header and request events, compaction and the model registry it calls are
+  unchanged. The vendored `@earendil-works/pi-coding-agent` moves 1.8.0 → 1.9.0.
+
 ## [v1.1.3] - 2026-12-05
 
 ### Changed
