@@ -8,6 +8,16 @@ The boundary request is experimental and may change in a minor version.
 
 ## [Unreleased]
 
+## [v1.1.6] - 2026-12-22
+
+### Changed
+
+- pi 1.11 is a verified release line, so a session on it runs without the unverified notice. No behaviour moved: on
+  pi 1.11.0 the full suite (166 tests), the load smoke and the wire smoke (6 model requests) pass. pi 1.11.0's
+  changes (decision and image models in `models.json`, Radius picking a default model, faster long-transcript
+  rendering, file-link handling) touch nothing this package uses: the header and request events, compaction and
+  the model registry it calls are unchanged. The vendored `@earendil-works/pi-coding-agent` moves 1.10.0 → 1.11.0.
+
 ## [v1.1.5] - 2026-12-14
 
 ### Changed
