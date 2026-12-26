@@ -8,6 +8,12 @@ The boundary request is experimental and may change in a minor version.
 
 ## [Unreleased]
 
+## [v1.1.7] - 2026-12-26
+
+### Changed
+
+- pi **1.12.0** is verified: `1.12` added to `VERIFIED_PI_LINES`, `npm test` on the vendored pi 1.12.0 (typecheck, unit suite, load smoke), in a worktree off origin/main. No extension contract moved.
+
 ## [v1.1.6] - 2026-12-22
 
 ### Changed
